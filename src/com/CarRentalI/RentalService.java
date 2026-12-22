@@ -154,11 +154,30 @@ public class RentalService {
         }
     }
 
+    public Vehicle findVehicleById(int vehicleId) {
+        for (Vehicle v : vehicles) {
+            if (v != null && v.vehicleId == vehicleId) {
+                return v;
+            }
+        }
+        return null;
+    }
+
+    public int countAvailableVehicles() {
+        int count = 0;
+        for (Vehicle v : vehicles) {
+            if (v != null && v.availabilityStatus) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     private void printVehicleDetails(Vehicle v) {
         System.out.println("Vehicle ID: " + v.vehicleId);
         System.out.println("Brand: " + v.brand);
         System.out.println("Model: " + v.model);
-        System.out.println("Rent Per Day: " + v.rentPerDay);
+        System.out.println("Rent Per Day: Rs. " + v.rentPerDay);
 
         if (v instanceof Car) {
             System.out.println("Seats: " + ((Car) v).numberOfSeats);
@@ -167,11 +186,12 @@ public class RentalService {
         if (v instanceof LuxuryCar) {
             LuxuryCar luxuryCar = (LuxuryCar) v;
             System.out.println("Category: Luxury");
-            System.out.println("Chauffeur Charges: " + luxuryCar.chauffeurCharges);
-            System.out.println("Total Daily Cost: " + (v.rentPerDay + luxuryCar.chauffeurCharges));
+            System.out.println("Chauffeur Charges: Rs. " + luxuryCar.chauffeurCharges);
+            System.out.println("Total Daily Cost: Rs. " + v.getDailyRate());
         } else {
             System.out.println("Category: Regular");
         }
+        System.out.println("Refundable Security Deposit: Rs. " + v.getSecurityDeposit());
 
         System.out.println("----------------------------------");
     }

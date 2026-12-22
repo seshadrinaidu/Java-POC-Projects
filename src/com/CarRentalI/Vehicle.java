@@ -1,6 +1,8 @@
 package com.CarRentalI;
 
 public class Vehicle {
+    public static final double DEFAULT_SECURITY_DEPOSIT = 2000.0;
+
     int vehicleId;
     String brand;
     String model;
@@ -15,9 +17,15 @@ public class Vehicle {
         this.availabilityStatus = availabilityStatus;
     }
 
-    double calculateRent(int days){
-     return days*rentPerDay;
+    double getDailyRate() {
+        return rentPerDay;
     }
 
+    double getSecurityDeposit() {
+        return DEFAULT_SECURITY_DEPOSIT;
+    }
 
+    double calculateRent(int days) {
+        return days * rentPerDay;
+    }
 }

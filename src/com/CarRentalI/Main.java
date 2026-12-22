@@ -8,27 +8,30 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         RentalService rentalService = new RentalService();
         CustomerService customerService = new CustomerService();
-        BookingService bookingService = new BookingService();
+        BookingService bookingService = new BookingService(rentalService);
         int choice = 0;
 
         do {
             System.out.println("\n===== CAR RENTAL SYSTEM =====");
-            System.out.println("1. Display Available Vehicles");
-            System.out.println("2. Filter by Category");
-            System.out.println("3. Filter by Brand");
-            System.out.println("4. Filter by Model");
-            System.out.println("5. Filter by Seats");
-            System.out.println("6. Filter by Budget");
-            System.out.println("7. Register Customer");
-            System.out.println("8. View Registered Customers");
-            System.out.println("9. Create Booking");
+            System.out.println("1.  Display Available Vehicles");
+            System.out.println("2.  Filter by Category");
+            System.out.println("3.  Filter by Brand");
+            System.out.println("4.  Filter by Model");
+            System.out.println("5.  Filter by Seats");
+            System.out.println("6.  Filter by Budget");
+            System.out.println("7.  Register Customer");
+            System.out.println("8.  View Registered Customers");
+            System.out.println("9.  Create Booking");
             System.out.println("10. View All Bookings");
-            System.out.println("11. Exit");
+            System.out.println("11. Return Vehicle");
+            System.out.println("12. Cancel Booking");
+            System.out.println("13. View Total Revenue & Summary");
+            System.out.println("14. Exit");
             System.out.print("Enter your choice: ");
 
             if (!scanner.hasNextInt()) {
-                System.out.println("Invalid input! Please enter a number between 1 and 11.");
-                scanner.next();
+                System.out.println("Invalid input! Please enter a number between 1 and 14.");
+                scanner.nextLine();
                 continue;
             }
 
@@ -53,7 +56,7 @@ public class Main {
                         rentalService.filterByCategory(category);
                     } else {
                         System.out.println("Invalid Category Choice!");
-                        scanner.next();
+                        scanner.nextLine();
                     }
                     break;
 
@@ -77,7 +80,7 @@ public class Main {
                         rentalService.filterBySeats(seats);
                     } else {
                         System.out.println("Invalid Seat Count!");
-                        scanner.next();
+                        scanner.nextLine();
                     }
                     break;
 
@@ -89,7 +92,7 @@ public class Main {
                         rentalService.filterByBudget(budget);
                     } else {
                         System.out.println("Invalid Budget Amount!");
-                        scanner.next();
+                        scanner.nextLine();
                     }
                     break;
 
@@ -110,14 +113,26 @@ public class Main {
                     break;
 
                 case 11:
+                    bookingService.returnVehicle(scanner);
+                    break;
+
+                case 12:
+                    bookingService.cancelBooking(scanner);
+                    break;
+
+                case 13:
+                    bookingService.viewTotalRevenue();
+                    break;
+
+                case 14:
                     System.out.println("Thank you for using Car Rental System!");
                     break;
 
                 default:
-                    System.out.println("Invalid Choice! Please select between 1 and 11.");
+                    System.out.println("Invalid Choice! Please select between 1 and 14.");
             }
 
-        } while (choice != 11);
+        } while (choice != 14);
 
         scanner.close();
     }
